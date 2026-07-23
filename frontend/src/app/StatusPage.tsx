@@ -10,7 +10,7 @@ type HealthResponse = {
 export function StatusPage() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['health'],
-    queryFn: async () => (await api.get<HealthResponse>('/')).data,
+    queryFn: async () => (await api.get<HealthResponse>('/api/health')).data,
     retry: 1,
   })
 

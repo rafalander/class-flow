@@ -14,5 +14,12 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    watch: {
+      // Bind mounts do Docker Desktop no Windows não propagam eventos de
+      // filesystem de forma confiável para o container; sem polling, o Vite
+      // não percebe alterações nos arquivos e serve o módulo antigo via HMR.
+      usePolling: true,
+      interval: 300,
+    },
   },
 })
