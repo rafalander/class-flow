@@ -1,0 +1,6 @@
+# Garante LF em arquivos executados dentro de containers Linux,
+# independentemente do autocrlf configurado no Windows do desenvolvedor.
+*.sh text eol=lf
+docker/**/entrypoint.sh text eol=lf
+Dockerfile text eol=lf
+*.conf text eol=lf
