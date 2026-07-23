@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useAuth } from '@/features/auth/AuthContext'
 import { Button } from '@/design-system/Button'
 
@@ -27,8 +28,16 @@ export function DashboardPage() {
         </p>
       </div>
 
+      <Link
+        to="/alunos"
+        className="rounded-2xl border border-ink-900/10 bg-paper-100 p-6 transition-colors hover:border-ink-900/25"
+      >
+        <h2 className="mb-1 text-base font-semibold text-ink-950">Alunos</h2>
+        <p className="text-sm text-ink-700">Cadastre e gerencie os alunos do seu tenant.</p>
+      </Link>
+
       <div className="rounded-2xl border border-dashed border-ink-900/20 p-6 text-sm text-ink-600">
-        Alunos, agenda e as demais funcionalidades chegam nos próximos sprints.
+        Agenda, presença, cobranças e as demais funcionalidades chegam nos próximos sprints.
       </div>
     </main>
   )

@@ -27,6 +27,8 @@ Modelo **single database, shared schema** com coluna `tenant_id` em todas as tab
 - Um Global Scope do Eloquent (`BelongsToTenant`) aplica `WHERE tenant_id = ?` automaticamente em todas as queries, resolvido a partir do usuário autenticado via middleware (`ResolveTenantMiddleware`), evitando vazamento de dados entre tenants por esquecimento de filtro manual.
 - Um `Tenant` pode ter múltiplos `users` (papéis: `owner`, `teacher`, `assistant`) — suporta tanto o professor autônomo (tenant com 1 usuário) quanto pequenas escolas (múltiplos professores sob a mesma conta).
 
+**Cuidado com route-model-binding implícito:** o middleware `SubstituteBindings` do Laravel roda antes da `tenant` middleware na pipeline (ela não está na lista de prioridade do framework), então um método de controller como `show(Student $student)` resolveria o model **sem** o global scope de tenant aplicado — vazando registros entre tenants. Os controllers de recurso devem receber o id (`show(int $student)`) e buscar explicitamente via `Model::query()->findOrFail($id)` dentro do método, ponto em que a middleware já rodou. Coberto por teste em `tests/Feature/StudentTest.php::test_professor_nao_consegue_ver_aluno_de_outro_tenant`.
+
 ## 3. Modelagem Inicial do Banco de Dados
 
 ### 3.1 Identidade e Tenancy
